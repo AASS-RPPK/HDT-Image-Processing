@@ -32,7 +32,9 @@ class ConversionTask(Base):
     sample_image_path: Mapped[str] = mapped_column(Text, nullable=False)
 
     state: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
-    metadata: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    # NOTE: `metadata` is a reserved attribute name in SQLAlchemy's Declarative API.
+    # Keep the DB column name as `metadata` for API compatibility.
+    task_metadata: Mapped[dict[str, Any] | None] = mapped_column("metadata", JSONB, nullable=True)
 
     user_id: Mapped[str] = mapped_column(Text, nullable=False, index=True)
     image_id: Mapped[str | None] = mapped_column(Text, nullable=True)

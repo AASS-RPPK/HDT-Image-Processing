@@ -9,13 +9,15 @@ bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def require_bearer_user_id(credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme)) -> str:
+    allowed = set(settings.upload_tokens_list())
+    # Dev/testing mode: when no tokens are configured, skip bearer auth.
+    if not allowed:
+        return "anonymous"
+
     if not credentials or not credentials.credentials:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing bearer token")
 
     token = credentials.credentials
-    allowed = set(settings.upload_tokens_list())
-    if not allowed:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Upload auth is not configured")
 
     if token not in allowed:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid bearer token")

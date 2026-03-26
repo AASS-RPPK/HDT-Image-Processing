@@ -30,7 +30,7 @@ def get_conversion_status(
     return {
         "sampleImageID": str(task.sample_image_id),
         "state": task.state,
-        "metadata": task.metadata,
+        "metadata": task.task_metadata,
         "sampleImageGroupId": task.sample_image_group_id,
         "dziAvailable": dzi_descriptor_exists(task.sample_image_group_id),
     }

@@ -42,7 +42,7 @@ def create_conversion_task(
         sample_image_group_id=sample_image_group_id,
         sample_image_path=sample_image_path,
         state=state,
-        metadata=metadata,
+        task_metadata=metadata,
         user_id=user_id,
         image_id=image_id,
     )
@@ -81,7 +81,7 @@ def update_conversion_task_state(
 
     task.state = state
     # Contract: if metadata omitted, store null.
-    task.metadata = metadata
+    task.task_metadata = metadata
     db.commit()
     db.refresh(task)
     return task
